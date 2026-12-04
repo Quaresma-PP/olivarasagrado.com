@@ -1,0 +1,21 @@
+SITE OLIVARA - olivarasagrado.com
+
+Arquivos
+- index.html ........ página (VSL, kits, garantia, perguntas, rodapé)
+- css/style.css ..... estilos
+- img/ .............. frasco, ramo de oliveira e favicon
+- CNAME ............. domínio do GitHub Pages (olivarasagrado.com)
+- .nojekyll ......... faz o GitHub Pages servir os arquivos como estão
+
+Onde está publicado
+- Repositório: github.com/Quaresma-PP/olivarasagrado.com (branch main, GitHub Pages)
+- DNS no Dynadot: 4 registros A (185.199.108.153, .109, .110, .111) e www CNAME quaresma-pp.github.io
+- Qualquer push na branch main atualiza o site em 1 a 2 minutos.
+
+Pontos de ajuste (no fim do index.html)
+- CHECKOUT = { kit6, kit3, kit2 }: links de checkout de cada kit. Os parâmetros da URL (UTMs) são repassados ao checkout.
+- SECONDS_TO_DISPLAY = 1727: tempo do pitch (28:47) em que os kits aparecem.
+- O bloco com class "esconder" fica oculto até o pitch (player.displayHiddenElements do vturb, com persist).
+- Para conferir os kits sem esperar o vídeo: olivarasagrado.com/?kits=1
+
+O embed e o código de velocidade do vturb estão no index.html exatamente como vieram do painel do vturb.
