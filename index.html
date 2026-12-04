@@ -335,46 +335,39 @@
 </svg>
 
 <script>
-/* ===== LINKS DE CHECKOUT: troque aqui ===== */
-var CHECKOUT = {
-  kit6: "",
-  kit3: "",
-  kit2: ""
-};
-
-/* Repassa UTMs e demais parâmetros da página para o checkout */
+/* Repassa UTMs e demais parâmetros para o checkout */
 (function () {
-  var params = window.location.search.replace(/^\?/, "");
-  document.querySelectorAll("a[data-kit]").forEach(function (a) {
-    var url = CHECKOUT[a.getAttribute("data-kit")];
-    if (!url) {
-      a.addEventListener("click", function (e) { e.preventDefault(); });
-      return;
+  var params = window.location.search.slice(1);
+
+  document.querySelectorAll("a[data-kit]").forEach(function (link) {
+    var url = link.getAttribute("href");
+    if (params) {
+      var separador = url.indexOf("?") === -1 ? "?" : "&";
+      link.href = url + separador + params;
     }
-    if (params) url += (url.indexOf("?") === -1 ? "?" : "&") + params;
-    a.href = url;
   });
+
   document.getElementById("ano").textContent = new Date().getFullYear();
 })();
 
-/* ===== VTurb: mostra os kits aos 28:47 (1727 s) ===== */
-var SECONDS_TO_DISPLAY = 1727;
-var CLASS_TO_DISPLAY = ".esconder";
-
+/* Mostra os kits aos 28:47 do vídeo */
 (function () {
-  var mostrar = function () {
-    document.querySelectorAll(CLASS_TO_DISPLAY).forEach(function (el) { el.style.display = "block"; });
-  };
-  /* ?kits=1 na URL mostra os kits na hora (para conferir a página) */
-  if (/[?&]kits=1(&|$)/.test(window.location.search)) { mostrar(); return; }
+  var seletor = ".esconder";
 
-  var ligar = function (player) {
-    player.addEventListener("player:ready", function () {
-      player.displayHiddenElements(SECONDS_TO_DISPLAY, [CLASS_TO_DISPLAY], { persist: true });
+  /* Use ?kits=1 no endereço para mostrar os kits na hora */
+  if (/[?&]kits=1(&|$)/.test(window.location.search)) {
+    document.querySelectorAll(seletor).forEach(function (elemento) {
+      elemento.style.display = "block";
     });
-  };
+    return;
+  }
+
   var player = document.querySelector("vturb-smartplayer");
-  if (player) ligar(player);
+  if (player) {
+    player.addEventListener("player:ready", function () {
+      player.displayHiddenElements(1727, [seletor], { persist: true });
+    });
+  }
 })();
 </script>
 </body>
