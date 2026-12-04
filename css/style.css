@@ -55,8 +55,8 @@ p { margin: 0; }
   padding: 30px 16px 40px;
   color: var(--creme);
   background:
-    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(168, 50, 155, .55), transparent 70%),
-    linear-gradient(180deg, var(--ameixa-700) 0%, var(--ameixa-800) 45%, var(--ameixa-900) 100%);
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(122, 36, 112, .35), transparent 70%),
+    linear-gradient(180deg, #2a0b27 0%, #1f071c 45%, #14030f 100%);
 }
 .hero-ramos {
   position: absolute;
@@ -244,6 +244,7 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .kit-destaque .botao { animation: none; } }
 .seguro { font-size: 14px; color: var(--texto-2); padding: 14px 12px 20px; }
 .bandeiras { width: min(300px, 90%); height: auto; margin: 14px auto 0; }
+.bandeiras + .seguro { padding-top: 6px; }
 
 /* ===== Garantia ===== */
 .garantia {
