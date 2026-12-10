@@ -24,6 +24,28 @@ vturb-smartplayer{max-width:400px!important;width:100%!important;margin-inline:a
 .oferta{padding:0;border:2px solid #c9a34f;border-radius:16px;overflow:hidden;background:#fffefa;box-shadow:0 4px 18px #7c581d25}.faixa{background:linear-gradient(100deg,#ad7a22,#f1d17c,#ad7a22);color:#351b28;font-weight:800;font-size:14px;letter-spacing:.7px;padding:12px 8px}.kit{background:linear-gradient(135deg,#35102f,#591b50);color:white;padding:17px 10px 19px}.kit h2{font:700 34px Georgia,serif;margin:0 0 6px}.kit p{margin:0 0 12px;color:#f4d79a;font-weight:800;letter-spacing:.5px}.kit span{display:inline-block;background:#d5ad55;color:#381a30;border-radius:30px;padding:8px 14px;font-size:12px;font-weight:800}.kit-corpo{padding:14px}.produto-foto{border-radius:5px}.detalhes{text-align:left;background:#f7f0e2;border:1px dashed #c9a34f;border-radius:10px;padding:14px;margin:14px 0;color:#38272e;font-size:14px}.detalhes strong{color:#591b50;text-transform:uppercase}.detalhes p{margin:10px 0 0}.aceitar{background:linear-gradient(#269c48,#147234);box-shadow:0 4px 0 #105b29;font-weight:800}.seguranca{font-size:12px;color:#555;margin:15px 0 0}.recusar{max-width:400px;margin:12px auto 0;text-align:center;font-size:14px}
 
 .preco{margin:20px 0 17px;text-align:center;color:#222}.parcelas{display:flex;align-items:center;justify-content:center;gap:7px;line-height:1}.vezes{font-weight:800;font-size:17px}.valor{display:inline-flex;align-items:flex-start;color:#21843c;font-weight:800;letter-spacing:-2px}.moeda{font-size:21px;letter-spacing:0;margin:5px 4px 0 0}.inteiro{font-size:clamp(48px,14vw,64px)}.centavos{font-size:25px;letter-spacing:0;margin-top:5px}.avista{margin:10px 0 0;font-size:15px;color:#555}.total-parcelado{font-size:12px;color:#666;margin:6px 0 0}
+
+/* Oferta compacta em telas pequenas */
+@media (max-width: 600px) {
+ .oferta{width:100%;max-width:340px;margin:14px auto 0;border-radius:12px}
+ .faixa{padding:7px 6px;font-size:12px}
+ .kit{padding:9px 8px 10px}
+ .kit h2{font-size:26px;margin:0 0 3px}
+ .kit p{font-size:13px;margin:0 0 6px}
+ .kit span{padding:5px 10px;font-size:10px}
+ .kit-corpo{padding:10px}
+ .produto-foto{width:auto;max-width:100%;height:clamp(130px,43vw,170px);object-fit:contain;margin:0 auto}
+ .detalhes{padding:8px 10px;margin:8px 0;font-size:12px}
+ .detalhes p{margin:4px 0 0}
+ .preco{margin:10px 0 10px}
+ .inteiro{font-size:46px}.centavos{font-size:20px}.moeda{font-size:17px}.vezes{font-size:14px}
+ .avista{margin:5px 0 0;font-size:13px}.total-parcelado{margin:3px 0 0;font-size:11px}
+ .aceitar{padding:12px 8px;font-size:14px;min-height:46px}
+ .seguranca{margin:9px 0 0;font-size:11px}
+ .recusar{max-width:340px;margin:8px auto 0;padding:10px 8px;font-size:13px}
+}
+
+.recusar{display:block;background:#f3f3f3;border:1px solid #bbb;border-radius:8px;color:#444;font-weight:700;text-decoration:underline;padding:14px 10px;margin:16px auto 0;min-height:48px}
 </style>
 <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
 <link rel="preload" href="https://scripts.converteai.net/59380770-d189-4a6c-af89-69a30474a494/players/6b1a1b13004fc92b1924a592/v4/player.js" as="script">
@@ -46,7 +68,7 @@ vturb-smartplayer{max-width:400px!important;width:100%!important;margin-inline:a
 <div class="preco"><div class="parcelas" aria-label="12 vezes de 21 reais e 32 centavos"><span class="vezes">12x de</span><span class="valor"><span class="moeda">R$</span><span class="inteiro">21</span><span class="centavos">,32</span></span></div><p class="avista">ou R$ 197,00 à vista</p><p class="total-parcelado">Total parcelado: R$ 255,84</p></div>
 <a class="aceitar" href="https://olivara.mycartpanda.com/ex-ocu/next-offer/nNjXO4kYkl?accepted=yes">QUERO O KIT DE 2 FRASCOS</a>
 <p class="seguranca">Confirme os detalhes da oferta antes de pagar.</p></div></section>
-<a class="recusar" id="recusarOferta" style="display:none" href="https://olivara.mycartpanda.com/ex-ocu/next-offer/nNjXO4kYkl?accepted=no">Não, obrigado. Quero continuar apenas com meu pedido do Olivara.</a>
+<a class="recusar" id="recusarOferta" style="display:none" href="https://olivara.mycartpanda.com/ex-ocu/next-offer/nNjXO4kYkl?accepted=no">NÃO, OBRIGADO. QUERO CONTINUAR SEM ESTA OFERTA.</a>
 </main>
 <script src="https://assets.mycartpanda.com/cartx-ecomm-ui-assets/js/libs/ocu-external.js"></script>
 <script>new OcuExternal();</script>
