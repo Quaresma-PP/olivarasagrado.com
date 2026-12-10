@@ -19,6 +19,7 @@ vturb-smartplayer{max-width:400px!important;width:100%!important;margin-inline:a
 .aceitar{font-size:clamp(14px,3.8vw,18px)}
 @media(min-width:768px){.video{padding-top:28px}.headline{padding-bottom:24px}}
 @media(max-width:360px){.video{padding-inline:8px}.aceitar{padding-inline:10px}}
+.oferta.pitch-oculta{display:none}
 </style>
 <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
 <link rel="preload" href="https://scripts.converteai.net/59380770-d189-4a6c-af89-69a30474a494/players/6b1a1b13004fc92b1924a592/v4/player.js" as="script">
@@ -34,12 +35,32 @@ vturb-smartplayer{max-width:400px!important;width:100%!important;margin-inline:a
 <h1 class="headline"><span>Parabéns pela sua compra!</span> Antes de finalizar, conheça o Maná dos Céus e descubra como adicioná-lo ao seu pedido.</h1>
 <vturb-smartplayer id="vid-6b1a1b13004fc92b1924a592" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 133.33333333333331% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>
 <script type="text/javascript">var s=document.createElement("script"); s.src="https://scripts.converteai.net/59380770-d189-4a6c-af89-69a30474a494/players/6b1a1b13004fc92b1924a592/v4/player.js", s.async=!0,document.head.appendChild(s);</script>
-<section class="oferta">
+<section class="oferta pitch-oculta" id="elementoOculto">
 <!-- Substitua os dois href pelos links de aceitação e recusa da plataforma de upsell. -->
 <a class="aceitar" href="#" data-pendente>SIM, QUERO ADICIONAR OS 2 FRASCOS DO MANÁ DOS CÉUS</a>
 <a class="recusar" href="#" data-pendente>Não, obrigado. Quero continuar apenas com meu pedido do Olivara.</a>
 </section>
 </main>
 <script>document.querySelectorAll('[data-pendente]').forEach(function(a){a.addEventListener('click',function(e){if(a.getAttribute('href')==='#'){e.preventDefault();alert('Link ainda não configurado.');}});});</script>
+<script>
+(function(){
+  const player = document.getElementById('vid-6b1a1b13004fc92b1924a592');
+  const oferta = document.getElementById('elementoOculto');
+  const pitch = 259;
+  function revelar(){ oferta.classList.remove("pitch-oculta"); oferta.style.display = "block"; }
+  function verificar(){
+    const t = Number(player.currentTime);
+    if (Number.isFinite(t) && t >= pitch) revelar();
+  }
+  player.addEventListener('player:ready', function(){
+    if (typeof player.displayHiddenElements === 'function') {
+      player.displayHiddenElements(pitch, ['#elementoOculto'], {persist:false});
+    }
+    verificar();
+  });
+  ['timeupdate','seeked','player:timeupdate'].forEach(function(evento){player.addEventListener(evento, verificar);});
+  const timer = setInterval(function(){verificar(); if(getComputedStyle(oferta).display !== "none") clearInterval(timer);},250);
+})();
+</script>
 </body>
 </html>
