@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Olivara | Última oportunidade</title>
+<meta name="robots" content="noindex, nofollow">
+
+<!-- ============================================================
+     DEV: SCRIPT DE DOWNSELL (head)
+     Se o script de downsell / pixel / UTM precisar ficar no <head>,
+     cole aqui.
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --navy:#081E52; --navy2:#0E2F78; --blue:#1A4BA8;
+    --gold:#D6AF5C; --gold2:#F2D68C; --gold3:#B88A3A;
+    --cream:#FAF3E2; --cream2:#F3E8CC; --ink:#1B2238;
+    --red:#8E1B14;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:'Montserrat',Arial,sans-serif;color:var(--ink);background:var(--cream);line-height:1.5;font-size:18px}
+  img{max-width:100%;height:auto;display:block}
+
+  /* ---------- Barra de aviso ---------- */
+  .aviso{background:var(--red);color:#fff;text-align:center;padding:14px 16px;font-size:17px;font-weight:500}
+  .aviso b.t{color:#FFC24A;font-weight:800}
+  .aviso strong{font-weight:800}
+
+  /* ---------- Etapas ---------- */
+  .etapas-wrap{background:#fff;padding:26px 12px 22px;border-bottom:1px solid #E8DFC8}
+  .etapas{max-width:880px;margin:0 auto;display:flex;align-items:center}
+  .etapa{flex:1;background:var(--navy);color:var(--cream);font-weight:700;font-size:15px;letter-spacing:.3px;text-transform:uppercase;padding:14px 12px;text-align:center;line-height:1.2}
+  .etapa.ok{opacity:.92}
+  .etapa.ok::before{content:"✓ ";color:var(--gold2)}
+  .etapa.atual{flex:1.25;background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,var(--gold3));color:var(--navy);font-size:21px;font-weight:800;padding:22px 12px;border-radius:8px;margin:0 -6px;position:relative;z-index:1;box-shadow:0 6px 18px rgba(8,30,82,.25)}
+  .etapa.pend{opacity:.55}
+
+  /* ---------- Cabeçalho ---------- */
+  .topo{background:radial-gradient(ellipse at 50% 0%,var(--blue) 0%,var(--navy2) 45%,var(--navy) 100%);color:var(--cream);text-align:center;padding:40px 16px 46px}
+  .selo-espere{display:inline-block;border:1px solid var(--gold);color:var(--gold2);font-weight:700;font-size:14px;letter-spacing:2px;padding:6px 16px;border-radius:40px;margin-bottom:18px}
+  .topo h1{font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:38px;line-height:1.18;max-width:820px;margin:0 auto 14px;color:#fff}
+  .topo h1 span{color:var(--gold2)}
+  .topo p.sub{font-size:20px;max-width:700px;margin:0 auto 28px;color:var(--cream2)}
+  .topo p.sub b{color:#fff}
+
+
+  /* ---------- Carta (TSL) ---------- */
+  .carta{background:var(--cream);padding:40px 16px 10px}
+  .carta .in{max-width:720px;margin:0 auto;font-size:19px;line-height:1.65}
+  .carta p{margin-bottom:18px}
+  .carta strong{color:var(--navy)}
+  .carta h3{font-family:'Cinzel',Georgia,serif;color:var(--navy);font-size:26px;line-height:1.25;margin:30px 0 14px;text-align:center}
+  .lista{list-style:none;margin:0 0 22px;padding:0}
+  .lista li{position:relative;padding:12px 14px 12px 52px;margin-bottom:10px;background:#fff;border:1px solid #EADFC2;border-radius:10px;font-weight:600}
+  .lista li::before{content:"✓";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--gold2);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+
+  /* ---------- Oferta ---------- */
+  .oferta{background:var(--cream);padding:20px 16px 30px}
+  .card{max-width:880px;margin:0 auto;background:#fff;border:2px solid var(--gold);border-radius:18px;box-shadow:0 14px 40px rgba(8,30,82,.14);overflow:hidden}
+  .card-top{background:var(--navy);color:var(--gold2);text-align:center;font-weight:800;font-size:17px;letter-spacing:1px;padding:12px}
+  .card-body{display:flex;gap:30px;align-items:center;padding:30px}
+  .card-img{flex:0 0 42%;border-radius:12px;overflow:hidden}
+  .card-info{flex:1;text-align:center}
+  .card-info h2{font-family:'Cinzel',Georgia,serif;font-size:46px;color:var(--navy);line-height:1;letter-spacing:2px}
+  .card-info .qtd{display:inline-block;background:var(--navy);color:var(--gold2);font-weight:800;font-size:14px;letter-spacing:1.5px;padding:5px 14px;border-radius:30px;margin:10px 0 6px}
+  .card-info .desc{font-size:16px;color:#4A4F63;margin:4px 0 16px;font-weight:600}
+  .orn{color:var(--gold);font-size:20px;letter-spacing:10px;margin-bottom:12px}
+  .preco{background:var(--cream);border:1px dashed var(--gold3);border-radius:12px;padding:16px 10px;margin-bottom:16px}
+  .preco .lbl{font-size:15px;color:#4A4F63;font-weight:600}
+  .preco .parc{font-size:22px;font-weight:700;color:var(--navy);line-height:1.2}
+  .preco .parc b{font-size:46px;font-weight:800;display:inline-block;letter-spacing:-1px}
+  .preco .vista{font-size:18px;color:var(--ink);margin-top:6px}
+  .preco .vista b{color:var(--navy)}
+  .selos{display:flex;gap:8px;justify-content:center;margin-bottom:18px;flex-wrap:wrap}
+  .selos span{background:#EEF3FC;color:var(--navy);border:1px solid #C9D6EE;border-radius:30px;font-size:14px;font-weight:700;padding:6px 12px}
+  .btn{display:block;width:100%;background:linear-gradient(180deg,#2FA84F,#1E8A3C);color:#fff;text-decoration:none;font-weight:800;font-size:21px;line-height:1.25;padding:20px 14px;border-radius:12px;border:0;cursor:pointer;box-shadow:0 6px 0 #146B2D,0 10px 22px rgba(30,138,60,.35);animation:pulso 1.8s ease-in-out infinite;font-family:inherit;text-align:center}
+  .btn small{display:block;font-size:14px;font-weight:600;opacity:.95;margin-top:4px}
+  @keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+  .seguro{margin-top:14px;font-size:15px;color:#4A4F63;font-weight:600}
+  .nao{display:block;text-align:center;margin:26px auto 0;max-width:640px;color:#6B6F80;font-size:16px;text-decoration:underline}
+
+  /* ---------- Frete + Garantia ---------- */
+  .beneficios{background:#fff;padding:44px 16px;border-top:1px solid #EADFC2;border-bottom:1px solid #EADFC2}
+  .beneficios .in{max-width:880px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .bloco{background:var(--cream);border:1px solid #EADFC2;border-radius:16px;padding:26px 22px;text-align:center}
+  .bloco h4{font-family:'Cinzel',Georgia,serif;color:var(--navy);font-size:23px;margin:14px 0 10px;line-height:1.2}
+  .bloco p{font-size:17px;line-height:1.6}
+  .icone{width:96px;height:96px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--navy2),var(--navy));border:4px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gold2);box-shadow:0 6px 16px rgba(8,30,82,.25)}
+  .icone .n{font-family:'Cinzel',Georgia,serif;font-size:32px;font-weight:700;line-height:1}
+  .icone .t{font-size:10px;font-weight:800;letter-spacing:1px}
+  .icone svg{width:48px;height:48px}
+
+  /* ---------- Perguntas ---------- */
+  .faq{background:var(--cream);padding:40px 16px 46px}
+  .faq .in{max-width:720px;margin:0 auto}
+  .faq h3{font-family:'Cinzel',Georgia,serif;color:var(--navy);font-size:26px;text-align:center;margin-bottom:18px}
+  .faq details{background:#fff;border:1px solid #EADFC2;border-radius:10px;margin-bottom:10px;padding:0 18px}
+  .faq summary{cursor:pointer;font-weight:700;color:var(--navy);padding:16px 0;font-size:17px;list-style:none;position:relative;padding-right:28px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:0;top:12px;font-size:24px;color:var(--gold3)}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{padding:0 0 16px;font-size:17px}
+
+  footer{background:var(--navy);color:#AFB8D4;text-align:center;font-size:13px;padding:22px 16px}
+
+  @media (max-width:640px){
+    body{font-size:17px}
+    .aviso{font-size:15px;padding:12px 12px}
+    .etapas-wrap{padding:18px 6px 16px}
+    .etapa{font-size:11px;padding:11px 4px}
+    .etapa.atual{font-size:14px;padding:16px 4px;margin:0 -3px}
+    .topo{padding:28px 14px 32px}
+    .topo h1{font-size:27px}
+    .topo p.sub{font-size:17px;margin-bottom:0}
+    .carta{padding:30px 16px 4px}
+    .carta .in{font-size:18px}
+    .carta h3{font-size:22px}
+    .card-body{flex-direction:column;padding:20px 16px 24px;gap:18px}
+    .card-img{flex:none;width:72%}
+    .card-info h2{font-size:38px}
+    .preco .parc b{font-size:40px}
+    .btn{font-size:19px;padding:18px 10px}
+    .beneficios{padding:32px 16px}
+    .beneficios .in{grid-template-columns:1fr;gap:16px}
+    .faq h3{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<!-- Barra de aviso -->
+<div class="aviso">⚠️ <b class="t">ATENÇÃO:</b> Não feche nem atualize esta página, <strong>pois isso pode causar erros no seu pedido</strong>.</div>
+
+<!-- Etapas -->
+<div class="etapas-wrap">
+  <div class="etapas">
+    <div class="etapa ok">Dados de envio</div>
+    <div class="etapa atual">ÚLTIMA OPORTUNIDADE!</div>
+    <div class="etapa pend">Confirmação do pedido</div>
+  </div>
+</div>
+
+<!-- Cabeçalho -->
+<section class="topo">
+  <div class="selo-espere">ESPERE! ANTES DE FINALIZAR</div>
+  <h1>Que tal levar o Maná <span>por apenas 12x de <span style="white-space:nowrap">R$ 6,29</span>?</span></h1>
+  <p class="sub">Uma condição especial de <b>1 frasco</b>, com <b>frete grátis</b> e <b>90 dias de garantia</b>, que só aparece agora.</p>
+</section>
+
+<!-- Carta -->
+<section class="carta">
+  <div class="in">
+    <p>Eu entendo.</p>
+    <p>Talvez levar a oferta anterior não fosse possível para você agora. E está tudo bem.</p>
+    <p>Mas eu não queria que você saísse desta página sem ter a chance de conhecer o <strong>Maná</strong>. Por isso, antes de finalizar o seu pedido, liberei uma condição que <strong>não vai aparecer de novo</strong>:</p>
+    <p>Em vez de um kit, você pode levar <strong>apenas 1 frasco do Maná</strong>, por um valor muito menor: <strong>12x de R$ 6,29</strong> ou <strong>R$ 67,90 à vista</strong>.</p>
+    <h3>Veja tudo o que você recebe hoje:</h3>
+    <ul class="lista">
+      <li>1 frasco do Maná, suplemento alimentar em gotas de 30&nbsp;ml</li>
+      <li>Frete grátis: você não paga nada pelo envio</li>
+      <li>Garantia de 90 dias: seu dinheiro de volta se não ficar satisfeito</li>
+      <li>Parcelamento em até 12x de R$ 6,29 no cartão</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Oferta 1 -->
+<section class="oferta">
+  <div class="card">
+    <div class="card-top">ÚLTIMA OPORTUNIDADE · SÓ NESTA PÁGINA</div>
+    <div class="card-body">
+      <div class="card-img"><img src="Frasco Âmbar de Suplemento Maná.png" alt="Frasco Âmbar de Suplemento Mana" loading="lazy" width="720" height="901"></div>
+      <div class="card-info">
+        <div class="orn">⚜ ✦ ⚜</div>
+        <h2>MANÁ</h2>
+        <div class="qtd">1 FRASCO</div>
+        <p class="desc">Suplemento alimentar em gotas · 30&nbsp;ml</p>
+        <div class="preco">
+          <div class="lbl">Leve 1 frasco por apenas</div>
+          <div class="parc">12x de <b>R$ 6,29</b></div>
+          <div class="vista">ou <b>R$ 67,90</b> à vista</div>
+        </div>
+        <div class="selos"><span>🚚 Frete grátis</span><span>🛡️ Garantia de 90 dias</span></div>
+
+        <!-- ============================================================
+             DEV: BOTÃO DE COMPRA 1 / SCRIPT DE DOWNSELL
+             Troque o href="#" pelo link de checkout ou substitua este
+             <a> pelo botão/script de 1 clique.
+             ============================================================ -->
+        <a href="https://olivara.mycartpanda.com/ex-ocu/next-offer/nNjXO4kYkl?accepted=yes" class="btn" id="btn-sim">SIM! QUERO MEU FRASCO DO MANÁ<small>Frete grátis e 90 dias de garantia</small></a>
+        <!-- FIM DO BOTÃO DE COMPRA 1 -->
+
+        <p class="seguro">🔒 Compra 100% segura</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Frete grátis + Garantia -->
+<section class="beneficios">
+  <div class="in">
+    <div class="bloco">
+      <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h13v10H1z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg></div>
+      <h4>Frete grátis para todo o Brasil</h4>
+      <p>Você não paga nada pelo envio. O valor que você vê aqui é o valor final, sem nenhuma taxa de entrega.</p>
+    </div>
+    <div class="bloco">
+      <div class="icone"><span class="n">90</span><span class="t">DIAS</span></div>
+      <h4>Garantia de 90 dias</h4>
+      <p>Você tem 90 dias para experimentar o Maná com calma. Se, por qualquer motivo, não ficar satisfeito, é só falar com a gente e devolvemos 100% do seu dinheiro. O risco é todo nosso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Oferta 2 -->
+<section class="oferta">
+  <div class="card">
+    <div class="card-top">ÚLTIMA OPORTUNIDADE · SÓ NESTA PÁGINA</div>
+    <div class="card-body">
+      <div class="card-img"><img src="Frasco Âmbar de Suplemento Maná.png" alt="Frasco Âmbar de Suplemento Mana" loading="lazy" width="720" height="901"></div>
+      <div class="card-info">
+        <div class="orn">⚜ ✦ ⚜</div>
+        <h2>MANÁ</h2>
+        <div class="qtd">1 FRASCO</div>
+        <p class="desc">Suplemento alimentar em gotas · 30&nbsp;ml</p>
+        <div class="preco">
+          <div class="lbl">Leve 1 frasco por apenas</div>
+          <div class="parc">12x de <b>R$ 6,29</b></div>
+          <div class="vista">ou <b>R$ 67,90</b> à vista</div>
+        </div>
+        <div class="selos"><span>🚚 Frete grátis</span><span>🛡️ Garantia de 90 dias</span></div>
+
+        <!-- ============================================================
+             DEV: BOTÃO DE COMPRA 2 / SCRIPT DE DOWNSELL
+             Troque o href="#" pelo link de checkout ou substitua este
+             <a> pelo botão/script de 1 clique.
+             ============================================================ -->
+        <a href="https://olivara.mycartpanda.com/ex-ocu/next-offer/nNjXO4kYkl?accepted=yes" class="btn" id="btn-sim-2">SIM! QUERO MEU FRASCO DO MANÁ<small>Frete grátis e 90 dias de garantia</small></a>
+        <!-- FIM DO BOTÃO DE COMPRA 2 -->
+
+        <p class="seguro">🔒 Compra 100% segura</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DEV: LINK DE RECUSA ("não, obrigado")
+     Troque o href="#" pelo link de recusa (próxima etapa /
+     página de obrigado).
+     ============================================================ -->
+<a href="https://olivara.mycartpanda.com/ex-ocu/next-offer/nNjXO4kYkl?accepted=no" class="nao" id="btn-nao">Não, obrigado. Quero finalizar meu pedido sem o Maná.</a>
+<div style="height:30px;background:var(--cream)"></div>
+
+<!-- Perguntas -->
+<section class="faq">
+  <div class="in">
+    <h3>Perguntas frequentes</h3>
+    <details><summary>O frete é grátis mesmo?</summary><p>Sim. Você não paga nada pelo envio do Maná.</p></details>
+    <details><summary>Como funciona a garantia de 90 dias?</summary><p>Se em até 90 dias você não ficar satisfeito, basta entrar em contato com o nosso atendimento e devolvemos 100% do valor pago.</p></details>
+    <details><summary>Posso parcelar?</summary><p>Sim. Você pode pagar em até 12x de R$ 6,29 no cartão ou R$ 67,90 à vista.</p></details>
+    <details><summary>Esta condição vale depois?</summary><p>Não. Esta oferta aparece apenas nesta página, antes de você finalizar o seu pedido.</p></details>
+  </div>
+</section>
+
+<footer>
+  © Olivara. Todos os direitos reservados.
+</footer>
+
+<!-- ============================================================
+     DEV: SCRIPT DE DOWNSELL (fim do body)
+     Se o script de downsell precisar ficar antes do </body>, cole aqui.
+     ============================================================ -->
+<script src="https://assets.mycartpanda.com/cartx-ecomm-ui-assets/js/libs/ocu-external.js"></script>
+<script>new OcuExternal();</script>
+</body>
+</html>
